@@ -1,0 +1,207 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow-x:hidden;
+    color:white;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:10px;
+    animation: fadeIn 2s ease;
+}
+
+.subtitulo{
+    font-size:1.3rem;
+    margin-bottom:20px;
+}
+
+/* Tortuga */
+.tortuga{
+    font-size:6rem;
+    animation: float 3s infinite ease-in-out;
+}
+
+/* Botón */
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff758f;
+    transform:scale(1.1);
+}
+
+/* Corazones */
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation: rise 6s linear infinite;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:10;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    color:#333;
+    width:80%;
+    max-width:600px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    animation: popup 0.5s ease;
+}
+
+.card h2{
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+.card p{
+    margin:15px 0;
+    line-height:1.6;
+}
+
+.close{
+    position:absolute;
+    right:30px;
+    top:20px;
+    font-size:2rem;
+    cursor:pointer;
+}
+
+/* Segunda sección */
+.gallery{
+    min-height:100vh;
+    padding:100px 20px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.mini-card{
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.5rem;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.mini-card:hover{
+    transform:translateY(-10px) scale(1.05);
+}
+
+/* Animaciones */
+@keyframes rise{
+    0%{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes popup{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .tortuga{
+        font-size:4rem;
+    }
+
+    .card{
+        width:90%;
+    }
+}
